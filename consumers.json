@@ -9,6 +9,15 @@
         "homeos-tokens.css": "src/escarcelle/web/static/homeos/homeos-tokens.css",
         "fonts": "src/escarcelle/web/static/homeos/fonts"
       }
+    },
+    {
+      "name": "escarcelle_android",
+      "repo": "[prod] escarcelle/android",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "homeos/homeos-tokens.css",
+        "fonts": "homeos/fonts"
+      }
     }
   ]
 }

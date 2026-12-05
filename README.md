@@ -73,6 +73,7 @@ avant le déploiement.
 | Projet | Fichiers utilisés | Statut |
 |---|---|---|
 | Escarcelle (serveur, dashboard) | jetons + polices | branché (thème « homeOS ») |
+| Escarcelle (Android) | jetons + polices | branché (thème « homeOS » ; couleurs reportées dans `Theme.kt`, polices converties en TTF par `tools/import_homeos_fonts.py`, vérifiés par `HomeosThemeTest`) |
 | main_dashboard, extended_dashboard, data_broker | — | copies historiques `assets/cyberpunk.css` + `modules/theme.py`, à migrer |
 | portal | — | copie historique `static/homeos-base.css`, à migrer |
 
