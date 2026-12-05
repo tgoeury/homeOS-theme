@@ -1,0 +1,14 @@
+{
+  "_doc": "Projets qui utilisent la charte homeOS. sync.py y copie les fichiers de theme/ (clé = chemin dans theme/, fichier ou dossier ; valeur = destination dans le dépôt du projet) et y écrit le verrou (empreintes). repo : chemin relatif au dossier SmartHome.",
+  "consumers": [
+    {
+      "name": "escarcelle",
+      "repo": "[prod] escarcelle/server",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "src/escarcelle/web/static/homeos/homeos-tokens.css",
+        "fonts": "src/escarcelle/web/static/homeos/fonts"
+      }
+    }
+  ]
+}
