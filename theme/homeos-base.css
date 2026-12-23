@@ -1,7 +1,7 @@
 /* ============================================================
    homeOS — Charte graphique « Cyberpunk-Neon » — SOCLE COMMUN
    ------------------------------------------------------------
-   SOURCE DE RÉFÉRENCE : SmartHome/[prod] homeos_theme/theme/
+   SOURCE DE RÉFÉRENCE : homeOS/prod/homeos_theme/theme/
    Copie gérée par sync.py : ne pas modifier dans un projet.
 
    Pour les applications homeOS « natives » (dashboards Dash, portail) :
@@ -33,8 +33,10 @@
   --border:   var(--hos-border);
   --mono:     var(--hos-font-mono);
   --hud:      var(--hos-font-hud);
-  color-scheme: dark;
 }
+
+/* Pas de `color-scheme: dark` global : il repeindrait les contrôles natifs et les
+   menus dcc.Dropdown, volontairement clairs dans les dashboards. */
 
 /* ── Reset ──────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -46,7 +48,6 @@ body {
   margin: 0; padding: 0;
   overflow-x: hidden;
 }
-::selection { background: rgba(0,229,255,0.28); color: #fff; }
 
 /* ── Grille de fond ─────────────────────────────────────────── */
 .bg-grid {

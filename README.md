@@ -40,7 +40,7 @@ champs, `-md` 10 px, `-lg` 14 px cartes). Une carte = fond `bg2`, filet `border`
 
 ## Utiliser la charte dans un projet
 
-1. Déclarer le projet dans `consumers.json` : dépôt (relatif au dossier SmartHome), verrou, et
+1. Déclarer le projet dans `consumers.json` : dépôt (chemin dans son dossier d’étape `prod/`, `dev/` ou `lab/`, sans l’étape : `sync.py` le retrouve où qu’il soit), verrou, et
    pour chaque fichier ou dossier de `theme/` sa destination dans le dépôt. Garder `fonts/` à
    côté de `homeos-tokens.css` (chemins relatifs des `@font-face`).
 2. `python3 sync.py --only <projet>`.
@@ -55,7 +55,7 @@ champs, `-md` 10 px, `-lg` 14 px cartes). Une carte = fond `bg2`, filet `border`
 ## Modifier la charte
 
 ```bash
-cd "SmartHome/[prod] homeos_theme"
+cd homeOS/prod/homeos_theme
 # 1. modifier theme/homeos-tokens.css (valeurs) ou homeos-base.css / homeos_theme.py (composants)
 # 2. incrémenter VERSION
 python3 sync.py --check     # ce qui va changer, sans rien écrire
@@ -70,14 +70,18 @@ avant le déploiement.
 
 ## Projets
 
-| Projet | Fichiers utilisés | Statut |
-|---|---|---|
-| Escarcelle (serveur, dashboard) | jetons + polices | branché (thème « homeOS ») |
-| Escarcelle (Android) | jetons + polices | branché (thème « homeOS » ; couleurs reportées dans `Theme.kt`, polices converties en TTF par `tools/import_homeos_fonts.py`, vérifiés par `HomeosThemeTest`) |
-| main_dashboard, extended_dashboard, data_broker | — | copies historiques `assets/cyberpunk.css` + `modules/theme.py`, à migrer |
-| portal | — | copie historique `static/homeos-base.css`, à migrer |
+| Projet | Fichiers de la charte | Où | Ce qui reste propre au projet |
+|---|---|---|---|
+| Escarcelle (serveur, dashboard) | jetons + polices | `src/escarcelle/web/static/homeos/` | `static/theme-homeos.css` (thème « homeOS », à côté de Clair / Sombre) |
+| Escarcelle (Android) | jetons + polices | `homeos/` | `ui/theme/Theme.kt` (`HomeosTokens`, `HomeosPalette`) ; TTF tirés des woff2 par `tools/import_homeos_fonts.py` ; `HomeosThemeTest` signale une valeur à reporter |
+| main_dashboard | jetons, socle, polices, module Python | `assets/00-homeos-*.css`, `assets/fonts/`, `modules/homeos_theme.py` | `assets/cyberpunk.css` (Plex, chat, minuteurs, confort) ; `modules/theme.py` réexporte la charte + `WORLDMAP_HEIGHT`, suffixe « ° » Plotly |
+| extended_dashboard | idem | idem | idem + composants Dash 4 (DatePicker, Checklist, champs date) ; Plotly sans suffixe |
+| data_broker | idem | idem | idem ; suffixe « ° » Plotly |
+| portal | jetons, socle, polices | `app/static/homeos/` | `app/static/portal.css` |
 
-Migrer un projet historique : remplacer la partie commune de son `cyberpunk.css` par
-`homeos-tokens.css` + `homeos-base.css`, et son `modules/theme.py` par un import de
-`homeos_theme` (plus ses constantes propres, ex. `WORLDMAP_HEIGHT`). `PLOTLY_THEME` n'impose plus
-de `ticksuffix` : chaque graphe déclare son unité.
+Dans les dashboards Dash, le préfixe `00-` fait charger la charte avant `cyberpunk.css`
+(Dash charge `assets/` par ordre alphabétique). `modules/theme.py` reste le point d'import du
+projet : il réexporte `homeos_theme` et y ajoute ses constantes.
+
+Ajouter un projet : voir « Utiliser la charte dans un projet » ; copier le test
+`tests/test_homeos_theme.py` d'un projet existant.

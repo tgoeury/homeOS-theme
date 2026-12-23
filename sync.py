@@ -33,7 +33,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 THEME = HERE / "theme"
-SMARTHOME = HERE.parent
+HOMEOS_ROOT = HERE.parent.parent          # homeOS/<étape>/homeos_theme
+STAGES = ("prod", "dev", "lab")           # dossiers d'étape où chercher les projets
 TOKENS_CSS = THEME / "homeos-tokens.css"
 PY_MODULE = THEME / "homeos_theme.py"
 BEGIN, END = "# BEGIN TOKENS", "# END TOKENS"
@@ -125,11 +126,21 @@ def planned_files(spec: dict) -> dict[str, Path]:
     return plan
 
 
+def find_repo(rel: str) -> tuple[Path, str | None]:
+    """Cherche le projet dans chaque dossier d'étape : une promotion ne touche pas consumers.json."""
+    hits = [HOMEOS_ROOT / stage / rel for stage in STAGES if (HOMEOS_ROOT / stage / rel).is_dir()]
+    if len(hits) == 1:
+        return hits[0], None
+    if not hits:
+        return HOMEOS_ROOT / rel, f"dépôt introuvable : {rel} absent de {', '.join(STAGES)}"
+    return hits[0], f"dépôt ambigu : {rel} présent dans {', '.join(p.parent.name for p in hits)}"
+
+
 def sync_consumer(spec: dict, write: bool) -> Report:
-    repo = SMARTHOME / spec["repo"]
+    repo, error = find_repo(spec["repo"])
     report = Report(spec["name"], repo)
-    if not repo.is_dir():
-        report.error = f"dépôt introuvable : {repo}"
+    if error:
+        report.error = error
         return report
     plan = planned_files(spec)
     lock_path = repo / spec["lock"]
@@ -154,7 +165,7 @@ def sync_consumer(spec: dict, write: bool) -> Report:
                 (repo / dest_rel).unlink()
 
     lock = {
-        "_doc": "Copie de la charte graphique homeOS — gérée par SmartHome/[prod] homeos_theme/sync.py. "
+        "_doc": "Copie de la charte graphique homeOS — gérée par homeOS/prod/homeos_theme/sync.py. "
                 "Ne pas modifier ces fichiers ici : modifier la charte, puis lancer sync.py.",
         "charte": "homeOS Cyberpunk-Neon",
         "version": version(),

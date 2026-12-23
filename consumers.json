@@ -1,9 +1,9 @@
 {
-  "_doc": "Projets qui utilisent la charte homeOS. sync.py y copie les fichiers de theme/ (clé = chemin dans theme/, fichier ou dossier ; valeur = destination dans le dépôt du projet) et y écrit le verrou (empreintes). repo : chemin relatif au dossier SmartHome.",
+  "_doc": "Projets qui utilisent la charte homeOS. sync.py y copie les fichiers de theme/ (clé = chemin dans theme/, fichier ou dossier ; valeur = destination dans le dépôt du projet) et y écrit le verrou (empreintes). repo : chemin du projet dans son dossier d’étape (homeOS/prod/, dev/ ou lab/) ; sync.py le cherche dans chaque étape, une promotion ne touche donc pas ce fichier. Dashboards Dash : Dash charge assets/*.css par ordre alphabétique, d'où le préfixe 00- qui fait passer la charte avant le CSS du projet ; fonts/ reste à côté des jetons.",
   "consumers": [
     {
       "name": "escarcelle",
-      "repo": "[prod] escarcelle/server",
+      "repo": "escarcelle/server",
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "src/escarcelle/web/static/homeos/homeos-tokens.css",
@@ -12,11 +12,64 @@
     },
     {
       "name": "escarcelle_android",
-      "repo": "[prod] escarcelle/android",
+      "repo": "escarcelle/android",
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "homeos/homeos-tokens.css",
         "fonts": "homeos/fonts"
+      }
+    },
+    {
+      "name": "main_dashboard",
+      "repo": "main_dashboard",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "assets/00-homeos-tokens.css",
+        "homeos-base.css": "assets/00-homeos-base.css",
+        "fonts": "assets/fonts",
+        "homeos_theme.py": "modules/homeos_theme.py"
+      }
+    },
+    {
+      "name": "extended_dashboard",
+      "repo": "extended_dashboard",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "assets/00-homeos-tokens.css",
+        "homeos-base.css": "assets/00-homeos-base.css",
+        "fonts": "assets/fonts",
+        "homeos_theme.py": "modules/homeos_theme.py"
+      }
+    },
+    {
+      "name": "data_broker",
+      "repo": "data_broker",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "assets/00-homeos-tokens.css",
+        "homeos-base.css": "assets/00-homeos-base.css",
+        "fonts": "assets/fonts",
+        "homeos_theme.py": "modules/homeos_theme.py"
+      }
+    },
+    {
+      "name": "portal",
+      "repo": "portal",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "app/static/homeos/homeos-tokens.css",
+        "homeos-base.css": "app/static/homeos/homeos-base.css",
+        "fonts": "app/static/homeos/fonts"
+      }
+    },
+    {
+      "name": "file_transfer",
+      "repo": "file_transfer",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "static/homeos/homeos-tokens.css",
+        "homeos-base.css": "static/homeos/homeos-base.css",
+        "fonts": "static/homeos/fonts"
       }
     }
   ]

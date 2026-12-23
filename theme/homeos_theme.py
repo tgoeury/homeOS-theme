@@ -1,7 +1,7 @@
 """
 homeOS — Charte graphique « Cyberpunk-Neon » — module Python.
 
-SOURCE DE RÉFÉRENCE : SmartHome/[prod] homeos_theme/theme/homeos_theme.py
+SOURCE DE RÉFÉRENCE : homeOS/prod/homeos_theme/theme/homeos_theme.py
 Copie gérée par sync.py : ne pas modifier dans un projet (le test du projet
 le refuse). Les valeurs viennent de homeos-tokens.css : modifier les jetons,
 puis lancer `python3 sync.py` dans la charte, qui régénère le bloc TOKENS
