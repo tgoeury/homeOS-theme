@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-homeOS — propagation de la charte graphique « Cyberpunk-Neon ».
+homeOS — propagation de la charte graphique (thème homeOS « Cyberpunk-Neon » et ses variantes).
 
 La charte (dossier theme/) est la référence unique. Ce script :
 
   1. régénère le bloc TOKENS de theme/homeos_theme.py depuis theme/homeos-tokens.css
-     (les jetons CSS sont la seule source des valeurs) ;
+     (les jetons CSS sont la seule source des valeurs) et vérifie les thèmes de
+     theme/homeos-themes.css (mêmes jetons partout, contrastes lisibles, liste de
+     homeos-theme.js à jour) ;
   2. copie les fichiers de la charte dans chaque projet déclaré dans consumers.json ;
   3. écrit dans chaque projet un verrou (version + empreintes SHA-256) que le test
      du projet vérifie : une copie retouchée à la main y fait échouer les tests.
@@ -36,6 +38,8 @@ THEME = HERE / "theme"
 HOMEOS_ROOT = HERE.parent.parent          # homeOS/<étape>/homeos_theme
 STAGES = ("prod", "dev", "lab")           # dossiers d'étape où chercher les projets
 TOKENS_CSS = THEME / "homeos-tokens.css"
+THEMES_CSS = THEME / "homeos-themes.css"
+THEME_JS = THEME / "homeos-theme.js"
 PY_MODULE = THEME / "homeos_theme.py"
 BEGIN, END = "# BEGIN TOKENS", "# END TOKENS"
 
@@ -85,6 +89,8 @@ def build(write: bool) -> bool:
         sys.exit(f"{PY_MODULE.name} : marqueurs {BEGIN} / {END} introuvables")
     block = render_tokens_block(parse_tokens(TOKENS_CSS.read_text()))
     updated = pattern.sub(lambda _: block, source, count=1)
+    if errors := check_themes(THEMES_CSS.read_text(), THEME_JS.read_text(), parse_tokens(TOKENS_CSS.read_text())):
+        sys.exit("homeos-themes.css :\n  " + "\n  ".join(errors))
     # Le module doit s'importer et exposer la palette attendue.
     namespace: dict[str, object] = {}
     exec(compile(updated, str(PY_MODULE), "exec"), namespace)  # noqa: S102 — fichier de la charte
@@ -94,6 +100,55 @@ def build(write: bool) -> bool:
     if changed and write:
         PY_MODULE.write_text(updated)
     return changed
+
+
+# ── Thèmes ─────────────────────────────────────────────────────────────────────
+# Texte et accents doivent rester lisibles sur la page, les cartes et les champs (WCAG AA).
+READABLE = ["text", "text-mid", "text-dim", "cyan", "yellow", "red", "green", "orange"]
+SURFACES = ["bg0", "bg1", "bg2", "bg3", "field"]
+CONTRAST = 4.5
+
+
+def parse_themes(css: str) -> dict[str, dict[str, str]]:
+    """{thème : ses jetons propres}, sans le bloc commun ni les bandeaux."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    themes: dict[str, dict[str, str]] = {}
+    for selector, body in re.findall(r"(:root[^{]*)\{([^}]*)\}", css):
+        names = set(re.findall(r'data-hos-theme="([a-z0-9-]+)"', selector))
+        if len(names) == 1 and ".topbar" not in selector:
+            themes[names.pop()] = dict(re.findall(r"--hos-([a-z0-9-]+)\s*:\s*([^;]+);", body))
+    return themes
+
+
+def luminance(color: str) -> float:
+    channels = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = (c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(a: str, b: str) -> float:
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def check_themes(css: str, js: str, tokens: dict[str, str]) -> list[str]:
+    themes = parse_themes(css)
+    errors = []
+    optional = {"page", "card-deco", "bar-edge"}
+    reference = set(next(iter(themes.values()), {})) - optional
+    for name, own in themes.items():
+        if unknown := set(own) - set(tokens):
+            errors.append(f"{name} : jetons absents de homeos-tokens.css : {', '.join(sorted(unknown))}")
+        if diff := (set(own) - optional) ^ reference:
+            errors.append(f"{name} : jetons définis dans un seul thème : {', '.join(sorted(diff))}")
+            continue
+        pairs = [(fg, bg) for fg in READABLE for bg in SURFACES] + [("on-accent", "cyan"), ("on-accent", "cyan2")]
+        errors += [f"{name} : contraste {fg} sur {bg} = {ratio:.2f} (minimum {CONTRAST})"
+                   for fg, bg in pairs if (ratio := contrast(own[fg], own[bg])) < CONTRAST]
+    offered = set(re.findall(r'\{ id: "([a-z0-9-]+)"', js))
+    if offered != set(themes) | {"homeos"}:
+        errors.append(f"homeos-theme.js propose {sorted(offered)}, homeos-themes.css définit {sorted(themes)}")
+    return errors
 
 
 # ── 2. Copie dans les projets ──────────────────────────────────────────────────
@@ -167,7 +222,7 @@ def sync_consumer(spec: dict, write: bool) -> Report:
     lock = {
         "_doc": "Copie de la charte graphique homeOS — gérée par homeOS/prod/homeos_theme/sync.py. "
                 "Ne pas modifier ces fichiers ici : modifier la charte, puis lancer sync.py.",
-        "charte": "homeOS Cyberpunk-Neon",
+        "charte": "homeOS",
         "version": version(),
         "files": {dest_rel: sha256(src) for dest_rel, src in sorted(plan.items())},
     }

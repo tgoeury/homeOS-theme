@@ -7,6 +7,7 @@
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "src/escarcelle/web/static/homeos/homeos-tokens.css",
+        "homeos-themes.css": "src/escarcelle/web/static/homeos/homeos-themes.css",
         "fonts": "src/escarcelle/web/static/homeos/fonts"
       }
     },
@@ -16,7 +17,9 @@
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "homeos/homeos-tokens.css",
-        "fonts": "homeos/fonts"
+        "homeos-themes.css": "homeos/homeos-themes.css",
+        "fonts": "homeos/fonts",
+        "import_homeos_theme.py": "tools/import_homeos_theme.py"
       }
     },
     {
@@ -25,6 +28,8 @@
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "assets/00-homeos-tokens.css",
+        "homeos-themes.css": "assets/00-homeos-themes.css",
+        "homeos-theme.js": "assets/00-homeos-theme.js",
         "homeos-base.css": "assets/00-homeos-base.css",
         "fonts": "assets/fonts",
         "homeos_theme.py": "modules/homeos_theme.py"
@@ -36,6 +41,8 @@
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "assets/00-homeos-tokens.css",
+        "homeos-themes.css": "assets/00-homeos-themes.css",
+        "homeos-theme.js": "assets/00-homeos-theme.js",
         "homeos-base.css": "assets/00-homeos-base.css",
         "fonts": "assets/fonts",
         "homeos_theme.py": "modules/homeos_theme.py"
@@ -47,6 +54,8 @@
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "assets/00-homeos-tokens.css",
+        "homeos-themes.css": "assets/00-homeos-themes.css",
+        "homeos-theme.js": "assets/00-homeos-theme.js",
         "homeos-base.css": "assets/00-homeos-base.css",
         "fonts": "assets/fonts",
         "homeos_theme.py": "modules/homeos_theme.py"
@@ -58,8 +67,11 @@
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "app/static/homeos/homeos-tokens.css",
+        "homeos-themes.css": "app/static/homeos/homeos-themes.css",
+        "homeos-theme.js": "app/static/homeos/homeos-theme.js",
         "homeos-base.css": "app/static/homeos/homeos-base.css",
-        "fonts": "app/static/homeos/fonts"
+        "fonts": "app/static/homeos/fonts",
+        "scenes": "app/static/homeos/scenes"
       }
     },
     {
@@ -68,8 +80,55 @@
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "static/homeos/homeos-tokens.css",
+        "homeos-themes.css": "static/homeos/homeos-themes.css",
+        "homeos-theme.js": "static/homeos/homeos-theme.js",
         "homeos-base.css": "static/homeos/homeos-base.css",
         "fonts": "static/homeos/fonts"
+      }
+    },
+    {
+      "name": "vigie",
+      "repo": "vigie/server",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "web/src/homeos/homeos-tokens.css",
+        "homeos-themes.css": "web/src/homeos/homeos-themes.css",
+        "fonts": "web/src/homeos/fonts"
+      }
+    },
+    {
+      "name": "vigie_android",
+      "repo": "vigie/android",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "homeos/homeos-tokens.css",
+        "homeos-themes.css": "homeos/homeos-themes.css",
+        "fonts": "homeos/fonts",
+        "import_homeos_theme.py": "tools/import_homeos_theme.py"
+      }
+    },
+    {
+      "name": "jobsmith",
+      "repo": "jobsmith",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "assets/00-homeos-tokens.css",
+        "homeos-themes.css": "assets/00-homeos-themes.css",
+        "homeos-theme.js": "assets/00-homeos-theme.js",
+        "fonts": "assets/fonts"
+      }
+    },
+    {
+      "name": "tasker",
+      "repo": "tasker",
+      "lock": "homeos-theme.lock.json",
+      "files": {
+        "homeos-tokens.css": "assets/00-homeos-tokens.css",
+        "homeos-themes.css": "assets/00-homeos-themes.css",
+        "homeos-theme.js": "assets/00-homeos-theme.js",
+        "homeos-base.css": "assets/00-homeos-base.css",
+        "fonts": "assets/fonts",
+        "homeos_theme.py": "modules/homeos_theme.py"
       }
     }
   ]

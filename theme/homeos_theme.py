@@ -31,15 +31,33 @@ TOKENS: dict[str, str] = {
     "red": "#ff2a6d",
     "green": "#39ff14",
     "orange": "#ff6b35",
+    "on-accent": "#060810",
+    "blue": "#00b4d8",
+    "coral": "#ff6b6b",
+    "amber": "#ffa94d",
+    "pink": "#ff8fab",
+    "violet": "#c77dff",
+    "indigo": "#7b9cff",
+    "silver": "#c8c8d8",
     "text": "#c8e8ef",
     "text-mid": "rgba(200,232,239,0.68)",
     "text-dim": "rgba(200,232,239,0.45)",
     "border": "rgba(0,229,255,0.12)",
+    "bar": "rgba(6,8,16,0.97)",
+    "bar2": "rgba(10,13,21,0.95)",
+    "veil": "rgba(6,8,16,0.90)",
+    "field": "rgba(14,18,32,0.90)",
+    "track": "rgba(255,255,255,0.06)",
     "font-mono": "'Share Tech Mono', 'Courier New', monospace",
     "font-hud": "'Rajdhani', 'Arial Narrow', sans-serif",
+    "font-body": "'Rajdhani', 'Arial Narrow', sans-serif",
     "cut-sm": "polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px))",
     "cut-md": "polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))",
     "cut-lg": "polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))",
+    "radius-sm": "0px",
+    "radius-md": "0px",
+    "radius-lg": "0px",
+    "shadow": "none",
     "glow-cyan": "0 0 12px rgba(0,229,255,0.45)",
     "glow-yellow": "0 0 12px rgba(255,230,0,0.4)",
     "glow-red": "0 0 12px rgba(255,42,109,0.45)",
@@ -48,28 +66,49 @@ TOKENS: dict[str, str] = {
     "corner-tl": "radial-gradient(ellipse at top left,rgba(0,229,255,0.08) 0%,transparent 70%)",
     "corner-br": "radial-gradient(ellipse at bottom right,rgba(255,230,0,0.05) 0%,transparent 70%)",
     "scanlines": "repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.14) 3px,rgba(0,0,0,0.14) 4px)",
+    "page": "none",
+    "card-deco": "none",
+    "bar-edge": "none",
     "label-spacing": "3px",
     "title-spacing": "4px",
+    "tracking": "1",
+    "case": "uppercase",
+    "scheme": "dark",
     "transition": ".15s",
 }
 # END TOKENS
 
 # ── Palette ────────────────────────────────────────────────────────────────────
 # Clés historiques des dashboards : CP["cyan_dim"] ↔ var(--hos-cyan-dim).
-CP: dict[str, str] = {
+# Les valeurs sont des variables CSS : le navigateur les résout selon le thème choisi
+# (homeos-themes.css), y compris dans les figures Plotly (homeos-theme.js). Donner les
+# figures en dict : go.Figure refuse var(…). HEX garde les valeurs du thème homeOS.
+HEX: dict[str, str] = {
     name.replace("-", "_"): value
     for name, value in TOKENS.items()
     if value.startswith(("#", "rgb"))
 }
+CP: dict[str, str] = {key: f"var(--hos-{key.replace('_', '-')})" for key in HEX}
+
+
+def alpha(color: str, percent: float) -> str:
+    """Couleur (jeton ou valeur CSS) rendue translucide : alpha(CP["cyan"], 20)."""
+    return f"color-mix(in srgb, {color} {percent:g}%, transparent)"
+
+
+def faded(color: str, percent: float) -> str:
+    """Texte estompé : translucide en homeOS, fondu dans text-dim (lisible) dans les autres thèmes."""
+    return f"color-mix(in srgb, {color} {percent:g}%, var(--hos-faint, transparent))"
+
 
 # ── Typographies ───────────────────────────────────────────────────────────────
-FONT_MONO = TOKENS["font-mono"]
-FONT_HUD = TOKENS["font-hud"]
+FONT_MONO = "var(--hos-font-mono)"
+FONT_HUD = "var(--hos-font-hud)"
 
 # ── Formes : coins coupés (clipPath) ───────────────────────────────────────────
-CUT_SM = TOKENS["cut-sm"]
-CUT_MD = TOKENS["cut-md"]
-CUT_LG = TOKENS["cut-lg"]
+CUT_SM = "var(--hos-cut-sm)"
+CUT_MD = "var(--hos-cut-md)"
+CUT_LG = "var(--hos-cut-lg)"
 
 
 # ── Helpers de style inline ────────────────────────────────────────────────────
@@ -77,8 +116,8 @@ def label_style(color: str = CP["text_dim"]) -> dict:
     """Libellé : petites capitales mono espacées (≙ .hos-label)."""
     return {
         "fontSize": "14px",
-        "letterSpacing": TOKENS["label-spacing"],
-        "textTransform": "uppercase",
+        "letterSpacing": "var(--hos-label-spacing)",
+        "textTransform": "var(--hos-case)",
         "color": color,
         "fontFamily": FONT_MONO,
         "marginBottom": "4px",
@@ -128,9 +167,9 @@ def section_title_style() -> dict:
     """Titre de section (≙ .hos-section-title)."""
     return {
         "fontSize": "13px",
-        "letterSpacing": TOKENS["title-spacing"],
-        "textTransform": "uppercase",
-        "color": "rgba(0,229,255,0.5)",
+        "letterSpacing": "var(--hos-title-spacing)",
+        "textTransform": "var(--hos-case)",
+        "color": faded(CP["cyan"], 50),
         "fontFamily": FONT_MONO,
         "marginBottom": "12px",
     }
@@ -147,7 +186,7 @@ PLOTLY_THEME = {
         "tickfont": {"size": 12, "color": CP["text_dim"], "family": FONT_MONO},
     },
     "yaxis": {
-        "showgrid": True, "gridcolor": "rgba(0,229,255,0.06)",
+        "showgrid": True, "gridcolor": alpha(CP["cyan"], 6),
         "zeroline": False,
         "tickfont": {"size": 12, "color": CP["text_dim"], "family": FONT_MONO},
     },

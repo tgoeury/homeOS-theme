@@ -15,8 +15,9 @@
 
 /* ── Alias courts ───────────────────────────────────────────────
    Noms historiques des dashboards (var(--cyan), var(--bg2)…), conservés
-   pour le CSS propre à chaque projet. Valeurs : celles de la charte.  */
-:root {
+   pour le CSS propre à chaque projet. Valeurs : celles de la charte.
+   Redéclarés sur les bandeaux, dont certains thèmes changent les jetons. */
+:root, .hos-bar, .topbar, .footer, [style*="--hos-bar"] {
   --bg0:      var(--hos-bg0);
   --bg1:      var(--hos-bg1);
   --bg2:      var(--hos-bg2);
@@ -35,16 +36,17 @@
   --hud:      var(--hos-font-hud);
 }
 
-/* Pas de `color-scheme: dark` global : il repeindrait les contrôles natifs et les
+/* Pas de `color-scheme: var(--hos-scheme)` global : il repeindrait les contrôles natifs et les
    menus dcc.Dropdown, volontairement clairs dans les dashboards. */
 
 /* ── Reset ──────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 16px; }   /* base — toutes les tailles sont en px */
 body {
-  background: var(--hos-bg0);
+  background: var(--hos-page) var(--hos-bg0);
+  background-attachment: fixed;
   color: var(--hos-text);
-  font-family: var(--hos-font-hud);
+  font-family: var(--hos-font-body);
   margin: 0; padding: 0;
   overflow-x: hidden;
 }
@@ -77,15 +79,15 @@ body {
   min-width: 120px;
   background: transparent;
   border: none;
-  border-right: 1px solid rgba(0,229,255,0.08);
+  border-right: 1px solid color-mix(in srgb, var(--hos-cyan) 8%, transparent);
   border-bottom: 3px solid transparent;
   color: var(--hos-text-dim);
   cursor: pointer;
   font-family: var(--hos-font-hud);
   font-size: 16px;
   font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  letter-spacing: calc(2px * var(--hos-tracking));
+  text-transform: var(--hos-case);
   position: relative;
   transition: color var(--hos-transition), background var(--hos-transition);
   flex-shrink: 0;
@@ -98,7 +100,7 @@ body {
 }
 .nav-btn--active {
   color: var(--hos-cyan) !important;
-  background: rgba(0,229,255,0.08) !important;
+  background: color-mix(in srgb, var(--hos-cyan) 8%, transparent) !important;
   border-bottom-color: var(--hos-cyan) !important;
   clip-path: var(--hos-cut-md);
 }
@@ -111,7 +113,7 @@ body {
 /* ── Boutons de contrôle ─────────────────────────────────────── */
 .ctrl-btn {
   background: transparent;
-  border: 1px solid rgba(0,229,255,0.2);
+  border: 1px solid color-mix(in srgb, var(--hos-cyan) 20%, transparent);
   color: var(--hos-cyan);
   padding: 12px 18px;
   cursor: pointer;
@@ -126,7 +128,7 @@ body {
 .ctrl-btn:hover       { background: var(--hos-cyan-dim); }
 .ctrl-btn--play       {
   background: var(--hos-cyan);
-  color: var(--hos-bg0);
+  color: var(--hos-on-accent);
   border-color: var(--hos-cyan);
   padding: 12px 28px;
 }
@@ -145,7 +147,7 @@ body {
   font-family: var(--hos-font-mono);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: calc(2px * var(--hos-tracking));
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -158,7 +160,7 @@ body {
   border-color: var(--hos-cyan);
 }
 @media (max-width: 900px) {
-  .link-btn { font-size: 12px; letter-spacing: 1px; padding: 8px 10px; }
+  .link-btn { font-size: 12px; letter-spacing: calc(1px * var(--hos-tracking)); padding: 8px 10px; }
 }
 
 /* ── Composants de la charte (équivalents CSS des helpers Python) ── */
@@ -176,7 +178,7 @@ body {
   font-family: var(--hos-font-mono);
   font-size: 14px;
   letter-spacing: var(--hos-label-spacing);
-  text-transform: uppercase;
+  text-transform: var(--hos-case);
   color: var(--hos-text-dim);
   margin-bottom: 4px;
 }
@@ -193,14 +195,14 @@ body {
   font-family: var(--hos-font-mono);
   font-size: 13px;
   letter-spacing: var(--hos-title-spacing);
-  text-transform: uppercase;
-  color: rgba(0,229,255,0.5);
+  text-transform: var(--hos-case);
+  color: color-mix(in srgb, var(--hos-cyan) 50%, var(--hos-faint, transparent));
   margin-bottom: 12px;
 }
 /* Badge de statut + pastille */
 .hos-badge {
   display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--hos-font-mono); font-size: 13px; letter-spacing: 2px;
+  font-family: var(--hos-font-mono); font-size: 13px; letter-spacing: calc(2px * var(--hos-tracking));
   color: var(--hos-text-dim);
   padding: 6px 12px;
   border: 1px solid var(--hos-border);
@@ -209,36 +211,54 @@ body {
 /* Bandeau d'information (jaune) ; .hos-banner--alert : rouge */
 .hos-banner {
   padding: 14px 18px;
-  font-family: var(--hos-font-mono); font-size: 14px; letter-spacing: 1px;
+  font-family: var(--hos-font-mono); font-size: 14px; letter-spacing: calc(1px * var(--hos-tracking));
   color: var(--hos-yellow);
-  background: rgba(255,230,0,0.07);
-  border: 1px solid rgba(255,230,0,0.35);
+  background: color-mix(in srgb, var(--hos-yellow) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--hos-yellow) 35%, transparent);
   border-left: 3px solid var(--hos-yellow);
 }
 .hos-banner--alert {
   color: var(--hos-red);
-  background: rgba(255,42,109,0.07);
-  border-color: rgba(255,42,109,0.35);
+  background: color-mix(in srgb, var(--hos-red) 7%, transparent);
+  border-color: color-mix(in srgb, var(--hos-red) 35%, transparent);
   border-left-color: var(--hos-red);
 }
 /* Champ de saisie */
 .hos-input {
-  background: rgba(14,18,32,0.9);
-  border: 1px solid rgba(0,229,255,0.2);
+  background: var(--hos-field);
+  border: 1px solid color-mix(in srgb, var(--hos-cyan) 20%, transparent);
   border-bottom: 2px solid var(--hos-cyan);
   color: var(--hos-text);
   font-family: var(--hos-font-mono);
   font-size: 14px;
   padding: 10px 14px;
-  letter-spacing: 1px;
+  letter-spacing: calc(1px * var(--hos-tracking));
   outline: none;
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  clip-path: var(--hos-no-cut, polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%));
 }
 .hos-input:focus {
-  border-color: rgba(0,229,255,0.5);
-  background: rgba(0,229,255,0.04);
-  box-shadow: 0 0 12px rgba(0,229,255,0.12);
+  border-color: color-mix(in srgb, var(--hos-cyan) 50%, transparent);
+  background: color-mix(in srgb, var(--hos-cyan) 4%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--hos-cyan) 12%, transparent);
 }
+
+/* ── Thèmes : arrondis, ombre et ornement des cartes, filet des bandeaux ──
+   Une forme (--hos-cut-*) donne aussi l'arrondi du thème, y compris quand elle est
+   posée en style inline par les helpers Python (clipPath). Nuls dans le thème homeOS. */
+.hos-card, [style*="--hos-cut-lg"], [style*="--hos-no-cut-lg"] {
+  border-radius: var(--hos-radius-lg);
+  box-shadow: var(--hos-shadow);
+}
+.nav-btn--active, [style*="--hos-cut-md"] { border-radius: var(--hos-radius-md); }
+.ctrl-btn, .link-btn, .hos-input, .hos-badge, .hos-banner, [style*="--hos-cut-sm"], [style*="--hos-no-cut,"] { border-radius: var(--hos-radius-sm); }
+/* !important : l'ornement passe devant le `background` inline des cartes Dash. */
+[data-hos-theme] :is(.hos-card, [style*="--hos-cut-lg"], [style*="--hos-no-cut-lg"]) {
+  background: var(--hos-card-deco), var(--hos-bg2) !important;
+}
+[data-hos-theme] :is(.hos-bar, .topbar, [style*="--hos-bar)"]:not([style*="border-top"])) { border-bottom: var(--hos-bar-edge) !important; }
+[data-hos-theme] .hos-input { border: 1px solid color-mix(in srgb, var(--hos-text) 38%, transparent); }
+[data-hos-theme] .hos-input:focus { border-color: var(--hos-cyan); box-shadow: 0 0 0 2px var(--hos-cyan-dim); }
+[data-hos-theme] .hos-banner { border-radius: var(--hos-radius-md); }
 
 /* ── Scrollbar ──────────────────────────────────────────────── */
 ::-webkit-scrollbar       { width: 4px; height: 4px; }
