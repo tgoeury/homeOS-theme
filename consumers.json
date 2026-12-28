@@ -23,8 +23,8 @@
       }
     },
     {
-      "name": "main_dashboard",
-      "repo": "main_dashboard",
+      "name": "belvedere",
+      "repo": "belvedere",
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "assets/00-homeos-tokens.css",
@@ -36,8 +36,8 @@
       }
     },
     {
-      "name": "extended_dashboard",
-      "repo": "extended_dashboard",
+      "name": "almanach",
+      "repo": "almanach",
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "assets/00-homeos-tokens.css",
@@ -49,8 +49,8 @@
       }
     },
     {
-      "name": "data_broker",
-      "repo": "data_broker",
+      "name": "ruche",
+      "repo": "ruche",
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "assets/00-homeos-tokens.css",
@@ -75,8 +75,8 @@
       }
     },
     {
-      "name": "file_transfer",
-      "repo": "file_transfer",
+      "name": "estafette",
+      "repo": "estafette",
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "static/homeos/homeos-tokens.css",
@@ -119,8 +119,8 @@
       }
     },
     {
-      "name": "tasker",
-      "repo": "tasker",
+      "name": "corvees",
+      "repo": "corvees",
       "lock": "homeos-theme.lock.json",
       "files": {
         "homeos-tokens.css": "assets/00-homeos-tokens.css",

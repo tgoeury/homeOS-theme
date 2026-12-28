@@ -109,12 +109,12 @@ avant le déploiement.
 |---|---|---|---|
 | Escarcelle (serveur, dashboard) | jetons + polices | `src/escarcelle/web/static/homeos/` | `static/theme-homeos.css` (thème homeOS), `static/theme-douillets.css` (les cinq autres), à côté de Clair / Sombre |
 | Escarcelle (Android) | jetons + polices | `homeos/` | `ui/theme/Theme.kt` (`HomeosTokens`, `HomeosPalette`) ; TTF tirés des woff2 par `tools/import_homeos_theme.py` ; `HomeosThemeTest` signale une valeur à reporter |
-| main_dashboard | jetons, socle, polices, module Python | `assets/00-homeos-*.css`, `assets/fonts/`, `modules/homeos_theme.py` | `assets/cyberpunk.css` (Plex, chat, minuteurs, confort) ; `modules/theme.py` réexporte la charte + `WORLDMAP_HEIGHT`, suffixe « ° » Plotly |
-| extended_dashboard | idem | idem | idem + composants Dash 4 (DatePicker, Checklist, champs date) ; Plotly sans suffixe |
-| data_broker | idem | idem | idem ; suffixe « ° » Plotly |
-| tasker | idem | idem | `assets/cyberpunk.css` (modals, formulaires, liste de tâches) ; `modules/theme.py` réexporte la charte + couleurs de priorité |
+| Belvédère | jetons, socle, polices, module Python | `assets/00-homeos-*.css`, `assets/fonts/`, `modules/homeos_theme.py` | `assets/cyberpunk.css` (Plex, chat, minuteurs, confort) ; `modules/theme.py` réexporte la charte + `WORLDMAP_HEIGHT`, suffixe « ° » Plotly |
+| Almanach | idem | idem | idem + composants Dash 4 (DatePicker, Checklist, champs date) ; Plotly sans suffixe |
+| Ruche | idem | idem | idem ; suffixe « ° » Plotly |
+| Corvées | idem | idem | `assets/cyberpunk.css` (modals, formulaires, liste de tâches) ; `modules/theme.py` réexporte la charte + couleurs de priorité |
 | portal | jetons, socle, thèmes, script, décors, polices | `app/static/homeos/` | `app/static/portal.css` |
-| file_transfer | jetons, socle, thèmes, script, polices | `static/homeos/` | `static/app.css` |
+| Estafette | jetons, socle, thèmes, script, polices | `static/homeos/` | `static/app.css` |
 | JobSmith | jetons, thèmes, script, polices | `assets/00-homeos-*`, `assets/fonts/` | `assets/style.css` (anthracite / ambre, gardé tant qu'aucun autre thème n'est choisi), `assets/theme-homeos.css`, `assets/theme-plotly.js` |
 | Vigie (page web) | jetons, thèmes, polices | `web/src/homeos/` | `web/src/index.css`, `web/src/lib/theme.ts` |
 | Vigie (Android) | jetons, thèmes, polices, script | `homeos/`, `tools/` | `ui/theme/Theme.kt` ; `HomeosThemes.kt` et TTF générés |
